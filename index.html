@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#0b1020">
+  <meta name="description" content="A browser-based library for managing your own GTA WASM projects.">
+  <title>GTA WASM Launcher</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar">
+      <a class="brand" href="./" aria-label="GTA WASM Launcher home">
+        <span class="brand-mark">GW</span>
+        <span><strong>GTA WASM</strong><small>LAUNCHER</small></span>
+      </a>
+      <nav class="side-nav" aria-label="Main navigation">
+        <a class="nav-link active" href="#library"><span>▦</span> Library</a>
+        <a class="nav-link" href="#system"><span>◉</span> System</a>
+        <button class="nav-link" id="openSettings" type="button"><span>⚙</span> Settings</button>
+      </nav>
+      <div class="sidebar-bottom">
+        <div class="local-note"><span class="status-dot"></span><span>LOCAL-FIRST</span></div>
+        <p>Uses your own game files and project links. No game assets are included.</p>
+        <small>VERSION 0.1.0</small>
+      </div>
+    </aside>
+
+    <main class="main-content">
+      <header class="topbar">
+        <div class="breadcrumb">GAMES <span>/</span> LIBRARY</div>
+        <div class="top-actions">
+          <span class="connection-label"><i class="status-dot"></i> Launcher ready</span>
+          <button class="icon-button" id="topSettings" type="button" aria-label="Open settings" title="Settings">⚙</button>
+        </div>
+      </header>
+
+      <section class="hero" id="library">
+        <div class="hero-copy">
+          <p class="eyebrow">YOUR CLASSIC COLLECTION</p>
+          <h1>One library.<br><em>Four worlds.</em></h1>
+          <p class="hero-description">A single home for your browser-based GTA projects. Connect each game to a deployment you control, then launch it in a new tab.</p>
+          <a class="primary-button" href="#gameGrid">VIEW LIBRARY <span>↓</span></a>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="hero-chip chip-one">WASM</div><div class="hero-chip chip-two">WEBGL</div>
+          <div class="hero-center"><span>G</span><small>CLASSICS<br>ON THE WEB</small></div>
+        </div>
+      </section>
+
+      <section class="section-heading">
+        <div><p class="eyebrow">GAME LIBRARY</p><h2 id="gameGrid">Your projects</h2></div>
+        <span class="section-meta" id="connectedCount">0 / 4 CONNECTED</span>
+      </section>
+
+      <section class="game-grid" aria-label="Game projects">
+        <article class="game-card game-one" data-game="gta1">
+          <div class="card-art"><span class="art-number">01</span><span class="art-label">TOP-DOWN<br>CLASSIC</span><div class="pixel-city city-one"></div></div>
+          <div class="card-body"><div class="card-title-row"><div><p class="game-kicker">1997 · CLASSIC</p><h3>GTA 1</h3></div><span class="game-status" id="status-gta1">NOT CONNECTED</span></div><p class="card-description">Connect your browser build of the original top-down classic.</p><div class="card-footer"><button class="launch-button" data-launch="gta1" disabled>CONNECT PROJECT <span>↗</span></button><button class="more-button" data-configure="gta1" aria-label="Configure GTA 1">•••</button></div></div>
+        </article>
+        <article class="game-card game-two" data-game="gta2">
+          <div class="card-art"><span class="art-number">02</span><span class="art-label">FUTURE<br>NOIR</span><div class="pixel-city city-two"></div></div>
+          <div class="card-body"><div class="card-title-row"><div><p class="game-kicker">1999 · CLASSIC</p><h3>GTA 2</h3></div><span class="game-status" id="status-gta2">NOT CONNECTED</span></div><p class="card-description">Connect your own GTA 2 WASM deployment.</p><div class="card-footer"><button class="launch-button" data-launch="gta2" disabled>CONNECT PROJECT <span>↗</span></button><button class="more-button" data-configure="gta2" aria-label="Configure GTA 2">•••</button></div></div>
+        </article>
+        <article class="game-card game-three" data-game="gta3">
+          <div class="card-art"><span class="art-number">03</span><span class="art-label">LIBERTY<br>CITY</span><div class="pixel-city city-three"></div></div>
+          <div class="card-body"><div class="card-title-row"><div><p class="game-kicker">2001 · 3D ERA</p><h3>GTA 3</h3></div><span class="game-status" id="status-gta3">NOT CONNECTED</span></div><p class="card-description">Connect your GTA3-WASM site hosted on Cloudflare Pages.</p><div class="card-footer"><button class="launch-button" data-launch="gta3" disabled>CONNECT PROJECT <span>↗</span></button><button class="more-button" data-configure="gta3" aria-label="Configure GTA 3">•••</button></div></div>
+        </article>
+        <article class="game-card game-vc" data-game="vc">
+          <div class="card-art"><span class="art-number">04</span><span class="art-label">VICE<br>VIBES</span><div class="pixel-city city-vc"></div></div>
+          <div class="card-body"><div class="card-title-row"><div><p class="game-kicker">2002 · 3D ERA</p><h3>VICE CITY</h3></div><span class="game-status" id="status-vc">NOT CONNECTED</span></div><p class="card-description">Connect your GTA Vice City WASM project.</p><div class="card-footer"><button class="launch-button" data-launch="vc" disabled>CONNECT PROJECT <span>↗</span></button><button class="more-button" data-configure="vc" aria-label="Configure Vice City">•••</button></div></div>
+        </article>
+      </section>
+
+      <section class="system-panel" id="system">
+        <div class="section-heading compact"><div><p class="eyebrow">BROWSER ENVIRONMENT</p><h2>System overview</h2></div><span class="section-meta">LIVE BROWSER DATA</span></div>
+        <div class="system-grid">
+          <div class="system-item"><span class="system-icon">▣</span><div><small>BROWSER</small><strong id="browserName">Detecting…</strong></div></div>
+          <div class="system-item"><span class="system-icon">▤</span><div><small>SCREEN</small><strong id="screenSize">—</strong></div></div>
+          <div class="system-item"><span class="system-icon">◫</span><div><small>DEVICE MEMORY HINT</small><strong id="deviceMemory">Not exposed</strong></div></div>
+          <div class="system-item"><span class="system-icon">◴</span><div><small>ORIGIN STORAGE</small><strong id="storageUsage">Checking…</strong></div></div>
+        </div>
+        <p class="system-footnote">Browser memory and CPU usage are not generally exposed to ordinary web pages. These indicators are estimates, not a game performance benchmark.</p>
+      </section>
+
+      <footer class="footer"><span>GTA WASM LAUNCHER · COMMUNITY PROJECT</span><span>Only use game files you have permission to use.</span></footer>
+    </main>
+  </div>
+
+  <dialog id="settingsDialog" class="settings-dialog">
+    <form method="dialog" class="dialog-head"><div><p class="eyebrow">CONFIGURATION</p><h2>Project settings</h2></div><button class="close-button" value="close" aria-label="Close">×</button></form>
+    <div class="dialog-content">
+      <p class="dialog-intro">Paste the URL of each browser build you control. The launcher stores these addresses in this browser only. It does not upload game files.</p>
+      <div id="urlFields" class="url-fields"></div>
+      <div class="settings-note"><strong>Deployment note</strong><span>For Cloudflare Pages, use the deployed site URL (https://…). Do not use a Windows file path such as X:\\… here.</span></div>
+    </div>
+    <div class="dialog-actions"><button class="secondary-button" id="clearSettings" type="button">CLEAR URLS</button><button class="primary-button" id="saveSettings" type="button">SAVE SETTINGS</button></div>
+  </dialog>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="./app.js"></script>
+</body>
+</html>
